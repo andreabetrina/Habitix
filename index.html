@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitix - Digital Habit Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-flower" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Flower petals -->
+                        <circle cx="50" cy="20" r="12" fill="#f0b0d4"/>
+                        <circle cx="75" cy="35" r="12" fill="#e8a0c8"/>
+                        <circle cx="80" cy="60" r="12" fill="#f0b0d4"/>
+                        <circle cx="60" cy="80" r="12" fill="#e8a0c8"/>
+                        <circle cx="40" cy="80" r="12" fill="#f0b0d4"/>
+                        <circle cx="20" cy="60" r="12" fill="#e8a0c8"/>
+                        <circle cx="25" cy="35" r="12" fill="#f0b0d4"/>
+                        <!-- Center -->
+                        <circle cx="50" cy="50" r="15" fill="#ffd9b5"/>
+                    </svg>
+                    <h1>Habitix</h1>
+                </div>
+                <p class="tagline">Cultivate Your Best Self</p>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Floating Flowers Decoration -->
+        <div class="floating-flowers">
+            <svg class="flower-decoration flower-1" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="15" r="8" fill="#c8e6c9" opacity="0.6"/>
+                <circle cx="60" cy="30" r="8" fill="#b3e5fc" opacity="0.6"/>
+                <circle cx="60" cy="50" r="8" fill="#f0b0d4" opacity="0.6"/>
+                <circle cx="40" cy="65" r="8" fill="#ffe0b2" opacity="0.6"/>
+                <circle cx="20" cy="50" r="8" fill="#c8e6c9" opacity="0.6"/>
+                <circle cx="20" cy="30" r="8" fill="#b3e5fc" opacity="0.6"/>
+                <circle cx="40" cy="40" r="10" fill="#fff9c4" opacity="0.7"/>
+            </svg>
+            <svg class="flower-decoration flower-2" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="12" r="6" fill="#f0b0d4" opacity="0.5"/>
+                <circle cx="48" cy="30" r="6" fill="#ffe0b2" opacity="0.5"/>
+                <circle cx="30" cy="48" r="6" fill="#c8e6c9" opacity="0.5"/>
+                <circle cx="12" cy="30" r="6" fill="#b3e5fc" opacity="0.5"/>
+                <circle cx="30" cy="30" r="8" fill="#f5d6e8" opacity="0.6"/>
+            </svg>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Left Sidebar - Month/Year & Stats -->
+            <aside class="sidebar">
+                <!-- Date Selector -->
+                <div class="card date-selector">
+                    <h2>Select Month</h2>
+                    <div class="date-controls">
+                        <button class="btn-nav" id="prevMonth" aria-label="Previous month">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <div class="date-display">
+                            <input type="month" id="monthInput" class="month-input">
+                            <p class="current-date" id="currentDate">January 2026</p>
+                        </div>
+                        <button class="btn-nav" id="nextMonth" aria-label="Next month">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-section">
+                    <!-- Streak Counter -->
+                    <div class="card stat-card streak-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                                <polyline points="13 2 13 9 20 9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-label">Current Streak</p>
+                            <p class="stat-value" id="streakCount">0</p>
+                            <p class="stat-subtext">days</p>
+                        </div>
+                    </div>
+
+                    <!-- Completed Habits -->
+                    <div class="card stat-card completed-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-label">Completed Today</p>
+                            <p class="stat-value" id="completedToday">0/3</p>
+                            <p class="stat-subtext">habits</p>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Progress -->
+                    <div class="card stat-card progress-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 11H3v2h6v-2zm12-4h-6v2h6V7zm0 4h-6v2h6v-2zm0-8H9v2h12V3z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <p class="stat-label">This Month</p>
+                            <p class="stat-value" id="monthProgress">0%</p>
+                            <p class="stat-subtext">completion</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Motivational Quote -->
+                <div class="card quote-card">
+                    <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 21c3 0 7-1 7-8V5c0-1.25-4.5-5-7-5m14 0c-3 0-7 3.75-7 5v8c0 7 4 8 7 8z"></path>
+                    </svg>
+                    <p class="quote-text" id="quote">Small steps lead to big changes. You've got this!</p>
+                    <p class="quote-author">— Habitix Wisdom</p>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Habit Grid -->
+                <section class="card habit-section">
+                    <div class="section-header">
+                        <h2>Daily Habits Tracker</h2>
+                        <button class="btn-secondary" id="addHabitBtn">+ Add Habit</button>
+                    </div>
+
+                    <!-- Add Habit Modal -->
+                    <div class="modal" id="addHabitModal">
+                        <div class="modal-content">
+                            <button class="modal-close" id="closeModal">&times;</button>
+                            <h3>Add New Habit</h3>
+                            <input type="text" id="habitName" placeholder="e.g., Morning Exercise" maxlength="20" class="input-field">
+                            <div class="color-picker">
+                                <label>Choose Color:</label>
+                                <div class="color-options">
+                                    <button class="color-btn" style="--color: #f0b0d4;" data-color="#f0b0d4" title="Blush Pink"></button>
+                                    <button class="color-btn" style="--color: #d9b3e8;" data-color="#d9b3e8" title="Lavender"></button>
+                                    <button class="color-btn" style="--color: #c8e6c9;" data-color="#c8e6c9" title="Mint Green"></button>
+                                    <button class="color-btn" style="--color: #b3e5fc;" data-color="#b3e5fc" title="Baby Blue"></button>
+                                    <button class="color-btn" style="--color: #fff9c4;" data-color="#fff9c4;" title="Butter Yellow"></button>
+                                </div>
+                            </div>
+                            <button class="btn-primary" id="confirmHabit">Add Habit</button>
+                        </div>
+                    </div>
+
+                    <!-- Habits List -->
+                    <div class="habits-list" id="habitsList">
+                        <!-- Habits will be inserted here -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState">
+                        <svg class="empty-flower" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="60" cy="25" r="10" fill="#c8e6c9" opacity="0.4"/>
+                            <circle cx="90" cy="40" r="10" fill="#b3e5fc" opacity="0.4"/>
+                            <circle cx="90" cy="70" r="10" fill="#f0b0d4" opacity="0.4"/>
+                            <circle cx="60" cy="85" r="10" fill="#ffe0b2" opacity="0.4"/>
+                            <circle cx="30" cy="70" r="10" fill="#c8e6c9" opacity="0.4"/>
+                            <circle cx="30" cy="40" r="10" fill="#b3e5fc" opacity="0.4"/>
+                            <circle cx="60" cy="55" r="13" fill="#f5d6e8" opacity="0.5"/>
+                        </svg>
+                        <p>No habits yet. Create your first one!</p>
+                    </div>
+                </section>
+
+                <!-- Weekly To-Do List -->
+                <section class="card weekly-section">
+                    <div class="section-header">
+                        <h2>This Week's To-Do</h2>
+                        <button class="btn-secondary" id="addTodoBtn">+ Add To-Do</button>
+                    </div>
+
+                    <div class="weekly-todo-list" id="weeklyTodoList">
+                        <!-- To-dos will be inserted here -->
+                    </div>
+
+                    <div class="empty-state-small" id="emptyTodoState">
+                        <p>No to-dos this week</p>
+                    </div>
+                </section>
+
+                <!-- Weekly Progress Summary -->
+                <section class="card weekly-progress-section">
+                    <h2>Weekly Summary</h2>
+                    <div class="weekly-grid" id="weeklyGrid">
+                        <!-- Days will be inserted here -->
+                    </div>
+                    <div class="progress-bar-container">
+                        <label>This Week's Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="weeklyProgressBar"></div>
+                        </div>
+                        <p class="progress-text" id="weeklyProgressText">0%</p>
+                    </div>
+                </section>
+
+                <!-- Monthly Dashboard -->
+                <section class="card monthly-dashboard">
+                    <h2>Monthly Performance</h2>
+                    
+                    <!-- Flower Bloom Progress Indicator -->
+                    <div class="bloom-indicator">
+                        <h3>Bloom Progress</h3>
+                        <div class="bloom-container" id="bloomContainer">
+                            <svg class="bloom-flower" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Petals will be dynamically styled -->
+                                <g class="bloom-petals">
+                                    <circle class="petal" cx="100" cy="30" r="20" fill="#c8e6c9" opacity="0.3"/>
+                                    <circle class="petal" cx="155" cy="60" r="20" fill="#c8e6c9" opacity="0.3"/>
+                                    <circle class="petal" cx="170" cy="115" r="20" fill="#c8e6c9" opacity="0.3"/>
+                                    <circle class="petal" cx="130" cy="170" r="20" fill="#c8e6c9" opacity="0.3"/>
+                                    <circle class="petal" cx="70" cy="170" r="20" fill="#c8e6c9" opacity="0.3"/>
+                                    <circle class="petal" cx="30" cy="115" r="20" fill="#c8e6c9" opacity="0.3"/>
+                                    <circle class="petal" cx="45" cy="60" r="20" fill="#c8e6c9" opacity="0.3"/>
+                                    <circle class="petal" cx="100" cy="40" r="20" fill="#c8e6c9" opacity="0.3"/>
+                                </g>
+                                <circle class="bloom-center" cx="100" cy="100" r="25" fill="#f5d6e8"/>
+                            </svg>
+                        </div>
+                        <p class="bloom-text" id="bloomText">0 of 31 days completed</p>
+                    </div>
+
+                    <!-- Performance Chart -->
+                    <div class="chart-container">
+                        <h3>Habit Completion Rate</h3>
+                        <div class="chart-bars" id="chartBars">
+                            <!-- Chart bars will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Achievement Badges -->
+                    <div class="achievements">
+                        <h3>Achievements</h3>
+                        <div class="badges-container" id="badgesContainer">
+                            <div class="badge" data-badge="week-warrior">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="45" fill="#fff9c4"/>
+                                    <text x="50" y="60" text-anchor="middle" font-size="40">🔥</text>
+                                </svg>
+                                <p>Week Warrior</p>
+                                <span class="badge-status locked">Locked</span>
+                            </div>
+                            <div class="badge" data-badge="month-master">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="45" fill="#b3e5fc"/>
+                                    <text x="50" y="60" text-anchor="middle" font-size="40">✨</text>
+                                </svg>
+                                <p>Month Master</p>
+                                <span class="badge-status locked">Locked</span>
+                            </div>
+                            <div class="badge" data-badge="perfect-day">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="45" fill="#f0b0d4"/>
+                                    <text x="50" y="60" text-anchor="middle" font-size="40">💫</text>
+                                </svg>
+                                <p>Perfect Day</p>
+                                <span class="badge-status locked">Locked</span>
+                            </div>
+                            <div class="badge" data-badge="dedicated">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="45" fill="#c8e6c9"/>
+                                    <text x="50" y="60" text-anchor="middle" font-size="40">🌟</text>
+                                </svg>
+                                <p>Dedicated</p>
+                                <span class="badge-status locked">Locked</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
